@@ -138,7 +138,7 @@ def inventory(path):
             continue
         m = CALL.search(name)
         call = m.group(1) if m else zone_of.get(i) or abbrev.get(name.split()[0])
-        sat = name.upper().startswith(SATS)
+        sat = name.upper().startswith(SATS) or (rx < 300) != (tx < 300)   # satellites cross bands; repeaters don't
         if not call and rx != tx and not sat and not re.fullmatch(r'[A-Z]{2}', name.split()[0]):
             unmatched.setdefault((rx, tx), []).append(v['name'])
         if kind == 'fm':
