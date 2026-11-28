@@ -11,6 +11,7 @@ The radio is programmed with [qdmr](https://dm3mat.darc.de/qdmr/)'s command-line
 - **An offline lint** (`make lint`): structure rules, `dmrconf verify`, and an encode/decode round trip that catches qdmr losses before anything reaches the radio.
 - **A read-back check** (`make write check`): it writes, reads the radio back and compares every object by name. Only known, pinned losses are excused.
 - **A repeater check** (`make repeaters`): every repeater in your codeplug against [ETCC](https://ukrepeater.net) and [BrandMeister](https://brandmeister.network), plus operational repeaters near home (or along a route you travel) that you don't have yet.
+- **A business-radio sweep** (`make wtr`): analogue licences near home from Ofcom's [Wireless Telegraphy Register](https://www.ofcom.org.uk/spectrum/radio-spectrum-and-the-law/wireless-telegraphy-register) that your codeplug doesn't have yet, for receive-only listening channels.
 - **Two Claude Code skills:** `/codeplug-setup` for the first run, and `/codeplug-maintenance` for contacts and repeater upkeep.
 - **`CLAUDE.md`**, so every session follows the same safe change loop.
 - **[notes/d878uv2.md](notes/d878uv2.md):** what qdmr 0.15.1 gets wrong on the 878UVII, and how to live with it.
@@ -52,7 +53,7 @@ One step per commit means git is both the changelog and the undo. Never write a 
 | `config.env`: radio, DMR ID, home location | `Makefile`, `port.sh`, `scripts/*.py` |
 | `local.py`: your lint rules, read-back pins, route, other-network repeaters | `CLAUDE.md`, `.claude/skills/` |
 | `NOTES.md`: your radio's facts, decisions and log | `notes/`, `README.md`, `*.example.*` |
-| `codeplug.yaml`, `scripts/repeater_ack.txt` | |
+| `codeplug.yaml`, `scripts/repeater_ack.txt`, `scripts/wtr_ack.txt` | |
 
 Keep personal changes in your files, and kit updates merge cleanly:
 ```sh

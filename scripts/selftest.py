@@ -29,4 +29,17 @@ got['channels'][0]['digital']['colorCode'] = 3
 fg = check.flatten(got)
 assert [d for k in fw for d in check.diffs(fw[k], fg[k], k)] == [('channels/BI TG9.colorCode', 1, 3)]
 
+# Ofcom WTR rows: only the live analogue licence near home, in band, on a new frequency survives
+import io, wtr_check
+hdr = ('Licence Number,License Issue Date,NGR,Frequency (Hz),Emission Code,Licencee Surname,Licencee Company,Status,'
+       'Product Description,Latitude(Deg),Longitude(Deg)')
+rows = ['1/1,2026-01-02 00:00:00,NH 1,453025000,11K0F3EJN,-,Near Analogue,Live,BR,57.5,-4.2',
+        '2/1,2026-01-02 00:00:00,NH 2,453050000,7K60FXD,-,Digital,Live,BR,57.5,-4.2',
+        '3/1,2026-01-02 00:00:00,NT 3,453075000,11K0F3EJN,-,Far Away,Live,BR,55.9,-3.2',
+        '4/1,2026-01-02 00:00:00,NH 4,453100000,11K0F3EJN,-,Already Have,Live,BR,57.5,-4.2',
+        '5/1,2026-01-02 00:00:00,NH 5,453125000,11K0F3EJN,-,Expired,Cancelled,BR,57.5,-4.2',
+        '6/1,2026-01-02 00:00:00,NH 6,118405000,6K00A3E,-,Airband,Live,AE,57.5,-4.2']
+got = wtr_check.candidates(io.StringIO('\n'.join([hdr] + rows)), (57.48, -4.22), 60, {453100000})
+assert list(got) == ['1/1'] and got['1/1']['who'] == 'Near Analogue' and got['1/1']['freqs'] == {453.025}, got
+
 print('selftest: ok')

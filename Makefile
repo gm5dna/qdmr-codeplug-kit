@@ -11,7 +11,7 @@ USERS := contacts/users.json
 DMRCONF = dev=$$(./port.sh) && dmrconf -D $$dev -R $(RADIO)
 SETTLE = ./port.sh settle >/dev/null
 
-.PHONY: detect backup write check db contacts repeaters lint selftest
+.PHONY: detect backup write check db contacts repeaters wtr lint selftest
 detect:
 	dev=$$(./port.sh) && dmrconf -D $$dev detect
 	$(SETTLE)
@@ -49,6 +49,9 @@ db:
 # read-only: every repeater/gateway in the codeplug vs ETCC + BrandMeister (no radio needed)
 repeaters:
 	python3 scripts/repeater_check.py $(CP)
+# read-only: UK business-radio licences near home that no channel uses (Ofcom WTR, ~55 MB download)
+wtr:
+	python3 scripts/wtr_check.py $(CP)
 # offline: codeplug structure rules + dmrconf verify + encode/decode/check.py round trip
 lint:
 	python3 scripts/lint.py $(CP)

@@ -29,7 +29,13 @@ Triage each line against `NOTES.md` before reporting it as new:
   - For each candidate, find the network and colour code (RadioID, BrandMeister) and the zone it would join. If the owner keeps travel copies (`COPY_PREFIX` in `local.py`) and it's on the route, add a copy too.
   - When the owner declines a candidate, or it's a false positive, add a line to `scripts/repeater_ack.txt`: `CALLSIGN  reason (DD/MM/YYYY)`. That stops it being reported again. Commit the file with the run's other changes.
 
-Then ask with AskUserQuestion, one question listing the proposed changes, which ones to make. Nothing changes without a yes.
+## 2b. Business-radio sweep (read-only, UK)
+`make wtr` (`scripts/wtr_check.py`, about 20–40 s, streams Ofcom's ~55 MB register) lists NEW lines: live analogue licences within `WTR_RADIUS_KM` of home on frequencies no channel uses.
+- Group candidates by licensee and say where each is (distance, grid reference) and what it probably is (estate, quarry, venue, taxis…).
+- Added channels are receive only (`rxOnly: true`), Narrow, in a listening zone with its scan list. Watch the 50-channel scan list limit.
+- Declined licences go in `scripts/wtr_ack.txt`: `LICENCE  licensee, reason (DD/MM/YYYY)`. Commit it with the run's other changes.
+
+Then ask with AskUserQuestion, with the repeater and business-radio proposals as separate questions, which ones to make. Nothing changes without a yes.
 
 ## 3. Codeplug changes (only if the owner approved some)
 Follow the change loop in `CLAUDE.md`:
@@ -48,5 +54,5 @@ Follow the change loop in `CLAUDE.md`:
 - Report the exit status. A clean exit is the only evidence that it succeeded.
 
 ## 5. Record and report
-- In `NOTES.md` under Log, add one line: "DD/MM/YYYY maintenance: contacts N, repeater check X FAIL / Y WARN / Z NEW, changes …". Commit it.
+- In `NOTES.md` under Log, add one line: "DD/MM/YYYY maintenance: contacts N, repeater check X FAIL / Y WARN / Z NEW, WTR W NEW, changes …". Commit it.
 - Finish with a short summary: the contacts count, what the check found, what changed (commit hash), and what was left and why.

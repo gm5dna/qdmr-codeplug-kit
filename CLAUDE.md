@@ -20,7 +20,7 @@ A DMR radio's codeplug lives in `codeplug.yaml` (qdmr YAML) and is written to th
 - **Never write a decoded read-back** (`backups/*.yaml`) to the radio: some fields come back missing or rescaled. Restore from git or from a raw `backups/*.dfu`.
 - Show evidence before saying something worked: the `lint:` and `check:` summary lines, or a command's exit status.
 - A loss that `make lint` or `make check` reports but is harmless gets pinned to its exact values in `local.py`'s `ALLOW`, with a comment saying why, never a broad regex.
-- **Kit files vs your files.** `Makefile`, `port.sh`, `scripts/*.py` (except `repeater_ack.txt`), `notes/`, `.claude/skills/`, `README.md`, `CLAUDE.md` and the `*.example.*` files come from the kit and update with `git pull kit main`. Personal rules, pins, routes and settings go in `config.env`, `local.py` and `NOTES.md`, never in kit files. Change a kit file only to fix something worth sending upstream.
+- **Kit files vs your files.** `Makefile`, `port.sh`, `scripts/*.py` (not the `scripts/*_ack.txt` lists, which are yours), `notes/`, `.claude/skills/`, `README.md`, `CLAUDE.md` and the `*.example.*` files come from the kit and update with `git pull kit main`. Personal rules, pins, routes and settings go in `config.env`, `local.py` and `NOTES.md`, never in kit files. Change a kit file only to fix something worth sending upstream.
 - `backups/` and `contacts/` are not committed. Tell the owner to keep the first `.dfu` read from the radio somewhere safe outside the repo as well.
 
 ## Commands
@@ -34,4 +34,5 @@ A DMR radio's codeplug lives in `codeplug.yaml` (qdmr YAML) and is written to th
 | `make contacts` | no | Download the RadioID user list (kept only if it looks whole) |
 | `make db` | yes | Write the user list to the radio (about 8 min on an 878) |
 | `make repeaters` | no | Check every repeater against ETCC + BrandMeister and list new ones nearby |
+| `make wtr` | no | UK business-radio licences near home that no channel uses (Ofcom register) |
 | `make selftest` | no | The kit's own unit checks |
