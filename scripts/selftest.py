@@ -18,6 +18,12 @@ off, near = rc.route_offset((57.0, -3.0), route)
 assert abs(off - 60.63) < 0.1 and near == 'North', (off, near)
 assert rc.route_offset((57.0, -3.0), [])[0] == math.inf
 
+# callsigns in channel names: repeaters and gateways count, special-event calls (GB2RS) don't
+assert rc.CALL.search('GB3BI Inverness').group(1) == 'GB3BI'
+assert rc.CALL.search('A9 GB7LL FM').group(1) == 'GB7LL'
+assert rc.CALL.search('MB7IOR Aboyne').group(1) == 'MB7IOR'
+assert rc.CALL.search('BI GB2RS') is None
+
 # qdmr renumbers IDs on read-back, so objects compare by name with references resolved to names
 want = {'contacts': [{'dmr': {'id': 'c1', 'name': 'TG9', 'number': 9}}],
         'channels': [{'digital': {'id': 'ch1', 'name': 'BI TG9', 'contact': 'c1', 'colorCode': 1}}]}

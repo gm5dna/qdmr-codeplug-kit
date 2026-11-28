@@ -61,6 +61,7 @@ Fill in what you learnt in this session, then commit.
 2. Run `make repeaters` (UK only: it uses ETCC).
    - Repeaters are found by callsign in channel or zone names. If the INFO line lists many duplex pairs "not tied to a callsign", offer to rename those channels.
    - Report the FAIL / WARN / NEW lines, but don't fix anything yet. That's a normal change, through the loop in CLAUDE.md.
+3. Run `make wtr` (UK only: Ofcom's register). It lists analogue business-radio licences near home that no channel uses, as candidates for receive-only listening channels. Offer them with AskUserQuestion. Put declined ones in `scripts/wtr_ack.txt`.
 
 ## 8. Prove the loop (offer, don't push)
 Offer a `make write check` of the unchanged baseline. It writes the radio back as it already is, then reads it back and compares, so the owner sees the whole loop work once before making real changes.

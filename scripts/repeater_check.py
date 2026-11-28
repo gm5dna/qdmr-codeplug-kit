@@ -33,7 +33,7 @@ SATS = ('ISS', 'SO50', 'SO-50', 'AO123', 'AO-123', 'UNNE', 'AO-91', 'AO91', 'PO-
 HOME, HOME_NAME, BM_MASTER = None, 'home', '2341'
 ROUTE, ROUTE_NAME, COPY_PREFIX, OTHER_NET = [], 'route', '', {}
 ACK = __file__.rsplit('/', 1)[0] + '/repeater_ack.txt'
-CALL = re.compile(r'\b((?:G[BM]|M[BM])\d[A-Z]{2,4})\b')
+CALL = re.compile(r'\b((?:GB(?=[37])|GM|M[BM])\d[A-Z]{2,4})\b')   # GB only as GB3/GB7: GB2RS etc. are special-event calls
 REPEATER = re.compile(r'(?:GB[37]|MB[67])\d?[A-Z]{2,3}')   # repeater/gateway calls, not personal hotspots
 SKIP_TG = {9, 4000, 9990}                   # local, disconnect, parrot: never statics
 
